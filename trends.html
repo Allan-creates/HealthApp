@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AURA trends and logged entry history."
+    />
+    <meta name="theme-color" content="#0b0b0d" />
+    <title>AURA History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="trends">
+    <div class="background">
+      <div class="ambient ambient-a"></div>
+      <div class="ambient ambient-b"></div>
+    </div>
+
+    <div class="page">
+      <header class="masthead reveal">
+        <nav class="topbar" aria-label="Primary">
+          <div class="brand">AURA</div>
+          <div class="topbar-links">
+            <a href="index.html">Dashboard</a>
+            <a href="#energy-trend">Energy</a>
+            <a href="#body-trends">Body Trends</a>
+            <a href="#entry-list">Entries</a>
+          </div>
+          <a class="ghost-link" href="index.html">Back to Concierge</a>
+        </nav>
+
+        <section class="history-hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Stored History</p>
+            <h1>Your logged intake and biometric trends, kept in memory.</h1>
+            <p class="hero-text">
+              Every saved meal entry and profile snapshot is stored locally in the browser and
+              visualized here as a quiet performance archive.
+            </p>
+          </div>
+        </section>
+      </header>
+
+      <main class="content">
+        <section class="panel reveal" id="energy-trend">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Nutrition Energy</p>
+              <h2>Consumed food energy over time.</h2>
+            </div>
+            <label class="field compact-field trend-unit">
+              <span>Energy unit</span>
+              <select id="energy-unit-selector">
+                <option value="kcal" selected>kcal</option>
+                <option value="kj">kJ</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="chart-panel">
+            <div class="chart-meta">
+              <div>
+                <span>Total logged</span>
+                <strong id="energy-total-display">0 kcal</strong>
+              </div>
+              <div>
+                <span>Entries</span>
+                <strong id="energy-entry-count">0</strong>
+              </div>
+            </div>
+            <div class="chart-frame">
+              <svg id="energy-chart" viewBox="0 0 640 260" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="body-trends">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Body Metrics</p>
+              <h2>Weight, height, hydration, and sleep line graphs.</h2>
+            </div>
+            <span class="panel-kicker">Profile archive</span>
+          </div>
+
+          <div class="history-grid">
+            <article class="history-card">
+              <div class="history-card-head">
+                <div>
+                  <span>Weight</span>
+                  <strong id="weight-latest-display">0 lb</strong>
+                </div>
+                <select id="weight-trend-unit">
+                  <option value="lb" selected>lb</option>
+                  <option value="kg">kg</option>
+                </select>
+              </div>
+              <div class="chart-frame compact">
+                <svg id="weight-chart" viewBox="0 0 640 220" preserveAspectRatio="none"></svg>
+              </div>
+            </article>
+
+            <article class="history-card">
+              <div class="history-card-head">
+                <div>
+                  <span>Height</span>
+                  <strong id="height-latest-display">0 cm</strong>
+                </div>
+                <select id="height-trend-unit">
+                  <option value="cm" selected>cm</option>
+                  <option value="in">in</option>
+                </select>
+              </div>
+              <div class="chart-frame compact">
+                <svg id="height-chart" viewBox="0 0 640 220" preserveAspectRatio="none"></svg>
+              </div>
+            </article>
+
+            <article class="history-card">
+              <div class="history-card-head">
+                <div>
+                  <span>Hydration</span>
+                  <strong id="water-latest-display">0 L</strong>
+                </div>
+                <select id="water-trend-unit">
+                  <option value="l" selected>L</option>
+                  <option value="floz">fl oz</option>
+                </select>
+              </div>
+              <div class="chart-frame compact">
+                <svg id="water-chart" viewBox="0 0 640 220" preserveAspectRatio="none"></svg>
+              </div>
+            </article>
+
+            <article class="history-card">
+              <div class="history-card-head">
+                <div>
+                  <span>Sleep</span>
+                  <strong id="sleep-latest-display">0 h</strong>
+                </div>
+                <select id="sleep-trend-unit">
+                  <option value="hm" selected>h/m</option>
+                  <option value="hours">hours</option>
+                </select>
+              </div>
+              <div class="chart-frame compact">
+                <svg id="sleep-chart" viewBox="0 0 640 220" preserveAspectRatio="none"></svg>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="entry-list">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Logged Entries</p>
+              <h2>The concierge timeline.</h2>
+            </div>
+            <span class="panel-kicker">Stored locally</span>
+          </div>
+
+          <div class="entry-list" id="logged-entry-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

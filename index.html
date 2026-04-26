@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AURA is a premium AI health and physique concierge."
+    />
+    <meta name="theme-color" content="#0b0b0d" />
+    <title>AURA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="home">
+    <div class="background">
+      <div class="ambient ambient-a"></div>
+      <div class="ambient ambient-b"></div>
+    </div>
+
+    <div class="page">
+      <header class="masthead reveal">
+        <nav class="topbar" aria-label="Primary">
+          <div class="brand">AURA</div>
+          <div class="topbar-links">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#concierge">Concierge</a>
+            <a href="#vision-log">Photo Log</a>
+            <a href="#architect">Architect</a>
+            <a href="#biometrics">Biometrics</a>
+            <a href="trends.html">History</a>
+          </div>
+          <button class="ghost-link" id="open-preferences" type="button">Preferences</button>
+        </nav>
+
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">AI Health Concierge</p>
+            <h1>Health guidance, rendered with the calm of a private service.</h1>
+            <p class="hero-text">
+              AURA reimagines energy, nutrition, physique, and biometric insight as a
+              quietly luxurious editorial experience inspired by the restraint of Apple's
+              product storytelling.
+            </p>
+
+            <div class="hero-actions">
+              <a class="primary-link" href="trends.html">Open Logged Entries</a>
+              <button class="secondary-link" type="button">View Recovery</button>
+            </div>
+
+            <div class="hero-stats">
+              <article>
+                <span>Energy</span>
+                <strong>91</strong>
+              </article>
+              <article>
+                <span>Protein</span>
+                <strong data-protein-display>164 g</strong>
+              </article>
+              <article>
+                <span>Hydration</span>
+                <strong data-water-display>3.2 L</strong>
+              </article>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="device-frame">
+              <div class="device-glow"></div>
+              <div class="monolith-card" id="dashboard">
+                <p class="eyebrow">Monolith Dashboard</p>
+                <div
+                  class="monolith-ring"
+                  id="monolith-ring"
+                  tabindex="0"
+                  aria-label="Monolith health visualization"
+                >
+                  <div class="ring-ripple"></div>
+                  <div class="ring-ripple ring-ripple--delay"></div>
+                  <div class="ring-core">
+                    <span>Composure</span>
+                    <strong>91</strong>
+                    <small>excellent</small>
+                  </div>
+                </div>
+
+                <div class="metric-rail">
+                  <article class="metric-chip">
+                    <span>Energy</span>
+                    <strong>87</strong>
+                  </article>
+                  <article class="metric-chip">
+                    <span>Protein</span>
+                    <strong data-protein-display>164 g</strong>
+                  </article>
+                  <article class="metric-chip">
+                    <span>Height</span>
+                    <strong data-height-display>178 cm</strong>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <main class="content">
+        <section class="feature-grid reveal" id="concierge">
+          <article class="panel panel-large">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Ambient AI Nutritionist</p>
+                <h2>A concierge thread for natural language logging.</h2>
+              </div>
+              <span class="panel-kicker">Evening brief</span>
+            </div>
+
+            <div class="chat-thread" id="chat-thread">
+              <div class="chat-message assistant">
+                Your recovery markers are elegant today. A higher-protein dinner and a lower-noise evening will keep tomorrow exceptionally clean.
+              </div>
+              <div class="chat-message user">
+                Had a 12oz ribeye and asparagus.
+              </div>
+              <div class="chat-message assistant">
+                Logged. That gives you a strong amino acid anchor with minimal glycemic drag. I would finish the evening with water and a softer carb entry tomorrow morning.
+              </div>
+            </div>
+
+            <div class="chat-compose">
+              <label class="compose-label" for="log-input">Natural language logging</label>
+              <textarea id="log-input" rows="3">Had a 12oz ribeye and asparagus.</textarea>
+              <div class="compose-row">
+                <p>Concise, supportive, and editorial in tone.</p>
+                <button class="primary-link" id="log-submit" type="button">Log Entry</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel panel-stack">
+            <div class="stack-card">
+              <p class="eyebrow">Daily Brief</p>
+              <h3>Tonight calls for recovery-first pacing.</h3>
+              <p>
+                Hydration, slower stimulation, and a brief mobility close will preserve the line of the week.
+              </p>
+            </div>
+            <div class="stack-card stack-card-soft">
+              <p class="eyebrow">Recovery Window</p>
+              <h3>10:00-14:00</h3>
+              <p>Best projected training window based on readiness, sleep, and nervous system stability.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel reveal" id="vision-log">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Photo Log Beta</p>
+              <h2>Upload a meal photo and let AURA estimate the macros automatically.</h2>
+            </div>
+            <span class="panel-kicker">Local vision prototype</span>
+          </div>
+
+          <div class="vision-grid">
+            <article class="vision-upload-card">
+              <div class="upload-shell" id="upload-shell">
+                <input id="meal-photo-input" type="file" accept="image/*" />
+                <label class="upload-frame" for="meal-photo-input">
+                  <span class="upload-title">Drop in a meal image</span>
+                  <span class="upload-copy">
+                    AURA will create a local nutrient estimate for carbs, protein, fats, and kcal, then store the log in memory.
+                  </span>
+                </label>
+                <img id="meal-photo-preview" class="upload-preview" alt="Meal preview" />
+              </div>
+
+              <label class="field">
+                <span>Meal note</span>
+                <input id="meal-photo-note" type="text" placeholder="Optional note, e.g. salmon bowl with avocado" />
+              </label>
+
+              <div class="compose-row">
+                <p>Designed as a clean on-device prototype with a premium review flow.</p>
+                <button class="primary-link" id="analyze-photo" type="button">Analyze and Log</button>
+              </div>
+            </article>
+
+            <article class="vision-results-card" id="vision-results-card">
+              <p class="eyebrow">Estimated Nutrition</p>
+              <h3 id="vision-meal-title">Awaiting photo</h3>
+              <div class="vision-macro-grid">
+                <div class="vision-macro">
+                  <span>Energy</span>
+                  <strong id="vision-kcal">0 kcal</strong>
+                </div>
+                <div class="vision-macro">
+                  <span>Protein</span>
+                  <strong id="vision-protein">0 g</strong>
+                </div>
+                <div class="vision-macro">
+                  <span>Carbs</span>
+                  <strong id="vision-carbs">0 g</strong>
+                </div>
+                <div class="vision-macro">
+                  <span>Fats</span>
+                  <strong id="vision-fats">0 g</strong>
+                </div>
+              </div>
+              <p class="vision-note" id="vision-note">
+                Upload a meal image to create a stored macro estimate.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel architect reveal" id="architect">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Physique Architect</p>
+              <h2>A seven-day program, presented like a private recommendation.</h2>
+            </div>
+            <span class="panel-kicker">Three-step flow</span>
+          </div>
+
+          <div class="architect-steps">
+            <article class="step-card active">
+              <span>01</span>
+              <strong>Select direction</strong>
+            </article>
+            <article class="step-card">
+              <span>02</span>
+              <strong>Calibrate volume</strong>
+            </article>
+            <article class="step-card">
+              <span>03</span>
+              <strong>Generate gallery</strong>
+            </article>
+          </div>
+
+          <div class="goal-switcher" role="tablist" aria-label="Goal switcher">
+            <button class="goal-pill is-active" data-goal="Sculpt" type="button">Sculpt</button>
+            <button class="goal-pill" data-goal="Bulk" type="button">Bulk</button>
+            <button class="goal-pill" data-goal="Refine" type="button">Refine</button>
+          </div>
+
+          <div class="architect-summary" id="goal-summary">
+            Lean recomposition with athletic circuits and a restrained but polished training cadence.
+          </div>
+
+          <div class="program-grid" id="program-grid"></div>
+        </section>
+
+        <section class="feature-grid reveal" id="biometrics">
+          <article class="panel biometrics-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Invisible Data Feed</p>
+                <h2>Biometric snapshots with progressive disclosure.</h2>
+              </div>
+              <span class="panel-kicker">Quiet density</span>
+            </div>
+
+            <div class="accordion-list">
+              <article class="accordion-item is-open">
+                <button class="accordion-trigger" type="button">
+                  <div>
+                    <span class="eyebrow">Snapshot</span>
+                    <h3>Weight: <span data-weight-display>180.2 lb</span></h3>
+                  </div>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                  <div class="mini-chart">
+                    <span style="height: 36%"></span>
+                    <span style="height: 48%"></span>
+                    <span style="height: 56%"></span>
+                    <span style="height: 65%"></span>
+                    <span style="height: 59%"></span>
+                    <span style="height: 70%"></span>
+                    <span style="height: 78%"></span>
+                  </div>
+                  <p data-weight-detail>Seven-day variance is down 0.8 lb. Water retention normalized after Thursday's sodium spike.</p>
+                </div>
+              </article>
+
+              <article class="accordion-item">
+                <button class="accordion-trigger" type="button">
+                  <div>
+                    <span class="eyebrow">Snapshot</span>
+                    <h3>Recovery: 82 HRV</h3>
+                  </div>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                  <div class="mini-chart">
+                    <span style="height: 30%"></span>
+                    <span style="height: 34%"></span>
+                    <span style="height: 48%"></span>
+                    <span style="height: 52%"></span>
+                    <span style="height: 58%"></span>
+                    <span style="height: 60%"></span>
+                    <span style="height: 74%"></span>
+                  </div>
+                  <p>Autonomic readiness is elevated. The strongest lifting window still appears between 10:00 and 14:00.</p>
+                </div>
+              </article>
+
+              <article class="accordion-item">
+                <button class="accordion-trigger" type="button">
+                  <div>
+                    <span class="eyebrow">Snapshot</span>
+                    <h3>Sleep: <span data-sleep-display>7 h 41 m</span></h3>
+                  </div>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                  <div class="mini-chart">
+                    <span style="height: 44%"></span>
+                    <span style="height: 38%"></span>
+                    <span style="height: 42%"></span>
+                    <span style="height: 60%"></span>
+                    <span style="height: 64%"></span>
+                    <span style="height: 72%"></span>
+                    <span style="height: 76%"></span>
+                  </div>
+                  <p>Deep sleep is trending up. Late caffeine remains the only visible disruptor in the weekly line.</p>
+                </div>
+              </article>
+            </div>
+          </article>
+
+          <article class="panel side-panel">
+            <p class="eyebrow">Body Profile</p>
+            <h2>Your body data should adapt to your language, not the other way around.</h2>
+            <p>
+              Update measurements and choose the units you actually use. Weight, height,
+              protein, hydration, and sleep all convert cleanly across the interface.
+            </p>
+            <div class="profile-grid">
+              <div class="profile-card">
+                <span>Weight</span>
+                <strong data-weight-display>180.2 lb</strong>
+              </div>
+              <div class="profile-card">
+                <span>Height</span>
+                <strong data-height-display>178 cm</strong>
+              </div>
+              <div class="profile-card">
+                <span>Protein target</span>
+                <strong data-protein-display>164 g</strong>
+              </div>
+              <div class="profile-card">
+                <span>Hydration</span>
+                <strong data-water-display>3.2 L</strong>
+              </div>
+            </div>
+            <button class="primary-link side-action" id="open-preferences-secondary" type="button">
+              Edit Measurements
+            </button>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-shell" id="preferences-modal" aria-hidden="true">
+      <div class="modal-backdrop" id="preferences-close"></div>
+      <section class="preferences-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Preferences</p>
+            <h2>Personal data and unit controls.</h2>
+          </div>
+          <button class="ghost-link modal-close" id="preferences-dismiss" type="button">Close</button>
+        </div>
+
+        <div class="preferences-grid">
+          <label class="field">
+            <span>Weight</span>
+            <div class="field-row">
+              <input id="weight-input" type="number" min="0" step="0.1" value="180.2" />
+              <select id="weight-unit">
+                <option value="lb" selected>lb</option>
+                <option value="kg">kg</option>
+              </select>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Height</span>
+            <div class="field-row">
+              <input id="height-input" type="number" min="0" step="0.1" value="178" />
+              <select id="height-unit">
+                <option value="cm" selected>cm</option>
+                <option value="in">in</option>
+              </select>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Protein target</span>
+            <div class="field-row">
+              <input id="protein-input" type="number" min="0" step="1" value="164" />
+              <select id="protein-unit">
+                <option value="g" selected>g</option>
+                <option value="oz">oz</option>
+              </select>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Hydration</span>
+            <div class="field-row">
+              <input id="water-input" type="number" min="0" step="0.1" value="3.2" />
+              <select id="water-unit">
+                <option value="l" selected>L</option>
+                <option value="floz">fl oz</option>
+              </select>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Sleep</span>
+            <div class="field-row">
+              <input id="sleep-input" type="number" min="0" step="1" value="461" />
+              <select id="sleep-unit">
+                <option value="hm" selected>h/m</option>
+                <option value="hours">hours</option>
+              </select>
+            </div>
+          </label>
+        </div>
+
+        <p class="preferences-note">
+          Enter your values in whichever unit you prefer. AURA converts and updates every visible
+          metric automatically.
+        </p>
+        <div class="preferences-actions">
+          <button class="primary-link" id="save-profile-snapshot" type="button">Save Snapshot</button>
+          <a class="secondary-link" href="trends.html">View Trends</a>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
